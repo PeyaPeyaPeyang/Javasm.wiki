@@ -60,7 +60,7 @@ JAL と Javasm は，単なる「代替」ではありません。過去に敬�
 - [JAL 命令リファレンス](./Instruction-Reference)
 - [JAL 構文ガイド](./Assembler-Format)
 - [Javasm によるデバッグ](./Debugger-Integration)
-- [Jasmin からの移行ガイド](./Migration-from-Jasmin)
+- [Jasmin からの移行ガイド](Jasmin-から-JAL-への移行ガイド)
 
 ---
 
