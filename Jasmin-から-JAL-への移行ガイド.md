@@ -13,11 +13,33 @@ Jasmin から JVM バイトコード開発のための **JAL（Java Assembly Lan
 
 **Jasmin:**
 
-<!-- Code block here -->
+```
+jasmin
+.class public MyClass
+.super java/lang/Object
+
+.method public <init>()V
+  aload_0
+  invokespecial java/lang/Object/<init>()V
+  return
+.end method
+```
 
 **JAL:**
 
-<!-- Code block here -->
+```
+public class MyClass (
+  major_version=55,
+  minor_version=0,
+  super_class=java/lang/Object
+) {
+  public <init>()V {
+    aload_0
+    invokespecial java/lang/Object-><init>()V
+    return
+  }
+}
+```
 
 JAL ではクラス宣言内にバージョンやスーパークラスなどのクラスメタデータをまとめて記述でき，コードの見通しが良くなっています。
 
@@ -35,7 +57,11 @@ JAL では `major_version`，`minor_version`，`super_class`，`interfaces` な�
 
 例：
 
-<!-- Code block here -->
+```
+class SimpleClass {
+// バージョンとスーパークラスのデフォルトが自動的に適用されます。
+}
+```
 
 ---
 
