@@ -2,7 +2,7 @@
 
 This document is the reference of the instructions of JAL (Java Assembler Language).
 
-[このページは日本語でもご覧いただけます。](JAL 命令リファレンス)
+[このページは日本語でもご覧いただけます。](JAL-命令リファレンス)
 
 ---
 
