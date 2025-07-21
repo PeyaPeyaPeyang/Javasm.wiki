@@ -2,6 +2,8 @@
 
 Jasmin から JVM バイトコード開発のための **JAL（Java Assembly Language）** に移行される方のために，両者の主な違いと JAL の利点をわかりやすくまとめました。
 
+[This page is available in English](Migration-from-Jasmin)
+
 ---
 
 ## 1. 文法と構造
