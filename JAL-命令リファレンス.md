@@ -1,4 +1,4 @@
-# JAL 命令書式ガイド
+# JAL 命令リファレンス
 
 このドキュメントは JAL (Java Assembler Language) の命令についてまとめたものです。
 
