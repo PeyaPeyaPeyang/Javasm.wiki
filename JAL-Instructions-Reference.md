@@ -1,6 +1,6 @@
-# JAL Instruction Format Guide
+# JAL JAL Instructions Reference
 
-This document summarizes the instructions of JAL (Java Assembler Language).
+This document is the reference of the instructions of JAL (Java Assembler Language).
 
 ---
 
