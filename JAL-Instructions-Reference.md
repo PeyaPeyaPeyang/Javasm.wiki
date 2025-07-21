@@ -77,7 +77,7 @@ istore 1  // Store the value from the stack into local variable index 1
 
 ## List of Instructions
 
-### 目次
+### Table of Contents
 
 - [Constant Push](#constant-push)
   * [`nop`](#nop-0x00)
