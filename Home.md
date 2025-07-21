@@ -4,6 +4,8 @@
 
 JAL was designed as a full replacement for the abandoned [Jasmin](https://jasmin.sourceforge.net/) project, offering a cleaner syntax, better error handling, and built-in support for modern Java bytecode. Javasm brings JAL into IntelliJ IDEA with full editor and debugger integration.
 
+[このページは日本語でもご覧いただけます。](ようこそ)
+
 ---
 
 ## 🧭 What is JAL?
