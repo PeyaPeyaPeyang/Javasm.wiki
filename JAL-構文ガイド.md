@@ -4,6 +4,8 @@ JAL（Java Assembly Language） へようこそ。
 JAL は JVM のバイトコード操作と開発に特化した強力で表現力豊かなアセンブリ言語です。  
 本書は JAL の構文や使い方を詳細に解説し，安心してJALソースファイルを読み書きできるように設計されています。
 
+[This page is available in English](JAL-Syntax-Guide)
+
 ---
 
 ## 概要
