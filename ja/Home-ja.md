@@ -61,6 +61,7 @@ JAL と Javasm は，単なる「代替」ではありません。過去に敬�
 - [JAL 構文ガイド](JAL-構文ガイド)
 - [Javasm によるデバッグ](./Debugger-Integration)
 - [Jasmin からの移行ガイド](Jasmin-から-JAL-への移行ガイド)
+- [命令のニーモニック](命令のニーモニック)
 
 ---
 
