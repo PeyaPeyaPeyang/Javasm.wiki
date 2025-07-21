@@ -1,8 +1,14 @@
 # Mnemonics on Instructions
 
 JVM instructions follow a very intuitive naming convention.  
+
+[このページは日本語でもご覧いただけます。](命令のニーモニック)
+
+---
+
 Instruction names are usually composed in the form of `noun-verb`.
 For example, `iload` means `i` (integer type) and `load` (to load), so it is an instruction that loads an integer value onto the stack.
+
 
 ## List of Prefixes (Nouns)
 
