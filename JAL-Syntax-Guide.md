@@ -3,7 +3,7 @@
 Welcome to **JAL (Java Assembly Language)** — a powerful and expressive assembly-like language designed specifically for JVM bytecode manipulation and development.  
 This document provides a detailed user-oriented explanation of JAL’s syntax and usage so you can write and understand JAL source files with confidence.
 
-[このページは日本語でもご覧いただけます。](JAL 構文ガイド)
+[このページは日本語でもご覧いただけます。](JAL-構文ガイド)
 
 ---
 
