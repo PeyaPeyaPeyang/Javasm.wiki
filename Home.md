@@ -53,6 +53,7 @@ Why switch from Jasmin?
 - [JAL Syntax Guide](Assembler-Format)
 - [Debugging with Javasm](Debugger-Integration)
 - [Migrating from Jasmin](Migration-from-Jasmin)
+- [Mnemonics on Instructions](Mnemonics-on-Instructions)
 
 ---
 
