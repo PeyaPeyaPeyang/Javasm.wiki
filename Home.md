@@ -49,10 +49,10 @@ Why switch from Jasmin?
 
 ## 📚 Documentation
 
-- [JAL Instruction Reference](./Instruction-Reference)
-- [JAL Syntax Guide](./Assembler-Format)
-- [Debugging with Javasm](./Debugger-Integration)
-- [Migrating from Jasmin](./Migration-from-Jasmin)
+- [JAL Instructions Reference](JAL-Instructions-Reference)
+- [JAL Syntax Guide](Assembler-Format)
+- [Debugging with Javasm](Debugger-Integration)
+- [Migrating from Jasmin](Migration-from-Jasmin)
 
 ---
 
