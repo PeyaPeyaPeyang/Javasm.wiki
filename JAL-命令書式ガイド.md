@@ -86,10 +86,224 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., 命令実行後のスタックアイテム(2), 命令実行後のスタックアイテム(1), 命令実行後のスタックアイテム(0)
 ```
 
-> [!WARN] `{x, x2, x3}` という表記は，どれか１つを許容するということです。
+> [!WARNING] `{x, x2, x3}` という表記は，どれか１つを許容するということです。
 > 例えば `lconst_{0, 1}` は `lconst_0` または `lconst_1` のどちらかを意味します。
 
 ---
+
+### 目次
+
+- [定数プッシュ](#定数プッシュ)
+  * [`nop`](#nop-0x00)
+  * [`aconst_null`](#aconst_null-0x01)
+  * [`iconst_m1`](#iconst_m1-0-1-2-3-4-5-0x02---0x07)
+  * [`iconst_0`](#iconst_m1-0-1-2-3-4-5-0x02---0x07)
+  * [`iconst_1`](#iconst_m1-0-1-2-3-4-5-0x02---0x07)
+  * [`iconst_2`](#iconst_m1-0-1-2-3-4-5-0x02---0x07)
+  * [`iconst_3`](#iconst_m1-0-1-2-3-4-5-0x02---0x07)
+  * [`iconst_4`](#iconst_m1-0-1-2-3-4-5-0x02---0x07)
+  * [`iconst_5`](#iconst_m1-0-1-2-3-4-5-0x02---0x07)
+  * [`lconst_0`](#lconst_0-1-0x09-0x0a)
+  * [`lconst_1`](#lconst_0-1-0x09-0x0a)
+  * [`fconst_0`](#fconst_0-1-2-0x0b-0x0c-0x0d)
+  * [`fconst_1`](#fconst_0-1-2-0x0b-0x0c-0x0d)
+  * [`fconst_2`](#fconst_0-1-2-0x0b-0x0c-0x0d)
+  * [`dconst_0`](#dconst_0-1-0x0e-0x0f)
+  * [`dconst_1`](#dconst_0-1-0x0e-0x0f)
+  * [`bipush byte`](#bipush-byte-0x10)
+  * [`sipush short`](#sipush-short-0x11)
+  * [`ldc scalar`](#ldc-scalar-0x12)
+  * [`ldc_w scalar`](#ldc_w-scalar-0x13)
+  * [`ldc2_w scalar`](#ldc2_w-scalar-0x14)
+- [ローカル変数操作/ロード](#ローカル変数操作ロード)
+  * [`iload local`](#iload-local-0x15)
+  * [`lload local`](#lload-local-0x16)
+  * [`fload local`](#fload-local-0x17)
+  * [`dload local`](#dload-local-0x18)
+  * [`aload local`](#aload-local-0x19)
+  * [`iload_0`](#iload_0-1-2-3-0x1a-0x1b-0x1c-0x1d)
+  * [`iload_1`](#iload_0-1-2-3-0x1a-0x1b-0x1c-0x1d)
+  * [`iload_2`](#iload_0-1-2-3-0x1a-0x1b-0x1c-0x1d)
+  * [`iload_3`](#iload_0-1-2-3-0x1a-0x1b-0x1c-0x1d)
+  * [`lload_0`](#lload_0-1-2-3-0x1e-0x1f-0x20-0x21)
+  * [`lload_1`](#lload_0-1-2-3-0x1e-0x1f-0x20-0x21)
+  * [`lload_2`](#lload_0-1-2-3-0x1e-0x1f-0x20-0x21)
+  * [`lload_3`](#lload_0-1-2-3-0x1e-0x1f-0x20-0x21)
+  * [`fload_0`](#fload_0-1-2-3-0x22-0x23-0x24-0x25)
+  * [`fload_1`](#fload_0-1-2-3-0x22-0x23-0x24-0x25)
+  * [`fload_2`](#fload_0-1-2-3-0x22-0x23-0x24-0x25)
+  * [`fload_3`](#fload_0-1-2-3-0x22-0x23-0x24-0x25)
+  * [`dload_0`](#dload_0-1-2-3-0x26-0x27-0x28-0x29)
+  * [`dload_1`](#dload_0-1-2-3-0x26-0x27-0x28-0x29)
+  * [`dload_2`](#dload_0-1-2-3-0x26-0x27-0x28-0x29)
+  * [`dload_3`](#dload_0-1-2-3-0x26-0x27-0x28-0x29)
+  * [`aload_0`](#aload_0-1-2-3-0x2a-0x2b-0x2c-0x2d)
+  * [`aload_1`](#aload_0-1-2-3-0x2a-0x2b-0x2c-0x2d)
+  * [`aload_2`](#aload_0-1-2-3-0x2a-0x2b-0x2c-0x2d)
+  * [`aload_3`](#aload_0-1-2-3-0x2a-0x2b-0x2c-0x2d)
+  * [`iaload`](#iaload-0x2e)
+  * [`laload`](#laload-0x2f)
+  * [`faload`](#faload-0x30)
+  * [`daload`](#daload-0x31)
+  * [`aaload`](#aaload-0x32)
+  * [`baload`](#baload-0x33)
+  * [`caload`](#caload-0x34)
+  * [`saload`](#saload-0x35)
+  * [`istore`](#istore-local-0x36)
+  * [`lstore`](#lstore-local-0x37)
+  * [`fstore`](#fstore-local-0x38)
+  * [`dstore`](#dstore-local-0x39)
+  * [`astore`](#astore-local-0x3a)
+  * [`istore_0`](#istore_0-1-2-3-0x3b-0x3c-0x3d-0x3e)
+  * [`istore_1`](#istore_0-1-2-3-0x3b-0x3c-0x3d-0x3e)
+  * [`istore_2`](#istore_0-1-2-3-0x3b-0x3c-0x3d-0x3e)
+  * [`istore_3`](#istore_0-1-2-3-0x3b-0x3c-0x3d-0x3e)
+  * [`lstore_0`](#lstore_0-1-2-3-0x3f-0x40-0x41-0x42)
+  * [`lstore_1`](#lstore_0-1-2-3-0x3f-0x40-0x41-0x42)
+  * [`lstore_2`](#lstore_0-1-2-3-0x3f-0x40-0x41-0x42)
+  * [`lstore_3`](#lstore_0-1-2-3-0x3f-0x40-0x41-0x42)
+  * [`fstore_0`](#fstore_0-1-2-3-0x43-0x44-0x45-0x46)
+  * [`fstore_1`](#fstore_0-1-2-3-0x43-0x44-0x45-0x46)
+  * [`fstore_2`](#fstore_0-1-2-3-0x43-0x44-0x45-0x46)
+  * [`fstore_3`](#fstore_0-1-2-3-0x43-0x44-0x45-0x46)
+  * [`dstore_0`](#dstore_0-1-2-3-0x47-0x48-0x49-0x4a)
+  * [`dstore_1`](#dstore_0-1-2-3-0x47-0x48-0x49-0x4a)
+  * [`dstore_2`](#dstore_0-1-2-3-0x47-0x48-0x49-0x4a)
+  * [`dstore_3`](#dstore_0-1-2-3-0x47-0x48-0x49-0x4a)
+  * [`astore_0`](#astore_0-1-2-3-0x4b-0x4c-0x4d-0x4e)
+  * [`astore_1`](#astore_0-1-2-3-0x4b-0x4c-0x4d-0x4e)
+  * [`astore_2`](#astore_0-1-2-3-0x4b-0x4c-0x4d-0x4e)
+  * [`astore_3`](#astore_0-1-2-3-0x4b-0x4c-0x4d-0x4e)
+  * [`iastore`](#iastore-0x4f)
+  * [`lastore`](#lastore-0x50)
+  * [`fastore`](#fastore-0x51)
+  * [`dastore`](#dastore-0x52)
+  * [`aastore`](#aastore-0x53)
+  * [`bastore`](#bastore-0x54)
+  * [`castore`](#castore-0x55)
+  * [`sastore`](#sastore-0x56)
+  * [`pop`](#pop-0x57)
+  * [`pop2`](#pop2-0x58)
+  * [`dup`](#dup-0x59)
+  * [`dup_x1`](#dup_x1-0x5a)
+  * [`dup_x2`](#dup_x2-0x5b)
+  * [`dup2`](#dup2-0x5c)
+  * [`dup2_x1`](#dup2_x1-0x5d)
+  * [`dup2_x2`](#dup2_x2-0x5e)
+  * [`swap`](#swap-0x5f)
+- [算術演算](#算術演算)
+  * [`iadd`](#iadd-ladd-fadd-dadd-0x60-0x61-0x62-0x63)
+  * [`ladd`](#iadd-ladd-fadd-dadd-0x60-0x61-0x62-0x63)
+  * [`fadd`](#iadd-ladd-fadd-dadd-0x60-0x61-0x62-0x63)
+  * [`dadd`](#iadd-ladd-fadd-dadd-0x60-0x61-0x62-0x63)
+  * [`isub`](#isub-lsub-fsub-dsub-0x64-0x65-0x66-0x67)
+  * [`lsub`](#isub-lsub-fsub-dsub-0x64-0x65-0x66-0x67)
+  * [`fsub`](#isub-lsub-fsub-dsub-0x64-0x65-0x66-0x67)
+  * [`dsub`](#isub-lsub-fsub-dsub-0x64-0x65-0x66-0x67)
+  * [`imul`](#imul-lmul-fmul-dmul-0x68-0x69-0x6a-0x6b)
+  * [`lmul`](#imul-lmul-fmul-dmul-0x68-0x69-0x6a-0x6b)
+  * [`fmul`](#imul-lmul-fmul-dmul-0x68-0x69-0x6a-0x6b)
+  * [`dmul`](#imul-lmul-fmul-dmul-0x68-0x69-0x6a-0x6b)
+  * [`idiv`](#idiv-ldiv-fdiv-ddiv-0x6c-0x6d-0x6e-0x6f)
+  * [`ldiv`](#idiv-ldiv-fdiv-ddiv-0x6c-0x6d-0x6e-0x6f)
+  * [`fdiv`](#idiv-ldiv-fdiv-ddiv-0x6c-0x6d-0x6e-0x6f)
+  * [`ddiv`](#idiv-ldiv-fdiv-ddiv-0x6c-0x6d-0x6e-0x6f)
+  * [`irem`](#irem-lrem-frem-drem-0x70-0x71-0x72-0x73)
+  * [`lrem`](#irem-lrem-frem-drem-0x70-0x71-0x72-0x73)
+  * [`frem`](#irem-lrem-frem-drem-0x70-0x71-0x72-0x73)
+  * [`drem`](#irem-lrem-frem-drem-0x70-0x71-0x72-0x73)
+  * [`ineg`](#ineg-lneg-fneg-dneg-0x74-0x75-0x76-0x77)
+  * [`lneg`](#ineg-lneg-fneg-dneg-0x74-0x75-0x76-0x77)
+  * [`fneg`](#ineg-lneg-fneg-dneg-0x74-0x75-0x76-0x77)
+  * [`dneg`](#ineg-lneg-fneg-dneg-0x74-0x75-0x76-0x77)
+  * [`ishl`](#ishl-lshl-0x78-0x79)
+  * [`lshl`](#ishl-lshl-0x78-0x79)
+  * [`ishr`](#ishr-lshr-0x7a-0x7b)
+  * [`lshr`](#ishr-lshr-0x7a-0x7b)
+  * [`iushr`](#iushr-lushr-0x7c-0x7d)
+  * [`lushr`](#iushr-lushr-0x7c-0x7d)
+  * [`iand`](#iand-land-0x7e-0x7f)
+  * [`land`](#iand-land-0x7e-0x7f)
+  * [`ior`](#ior-lor-0x80-0x81)
+  * [`ior`](#ior-lor-0x80-0x81)
+  * [`ixor`](#ixor-lxor-0x82-0x83)
+  * [`lxor`](#ixor-lxor-0x82-0x83)
+  * [`iinc local const`](#iinc-local-const-0x84)
+- [型変換](#型変換)
+  * [`i2l`](#i2l-i2f-i2d-0x85-0x86-0x87)
+  * [`i2f`](#i2l-i2f-i2d-0x85-0x86-0x87)
+  * [`i2d`](#i2l-i2f-i2d-0x85-0x86-0x87)
+  * [`l2i`](#l2i-l2f-l2d-0x88-0x89-0x8a)
+  * [`l2f`](#l2i-l2f-l2d-0x88-0x89-0x8a)
+  * [`l2d`](#l2i-l2f-l2d-0x88-0x89-0x8a)
+  * [`f2i`](#f2i-f2l-f2d-0x8b-0x8c-0x8d)
+  * [`f2l`](#f2i-f2l-f2d-0x8b-0x8c-0x8d)
+  * [`f2d`](#f2i-f2l-f2d-0x8b-0x8c-0x8d)
+  * [`d2i`](#d2i-d2l-d2f-0x8e-0x8f-0x90)
+  * [`d2l`](#d2i-d2l-d2f-0x8e-0x8f-0x90)
+  * [`d2f`](#d2i-d2l-d2f-0x8e-0x8f-0x90)
+  * [`i2b`](#i2b-i2c-i2s-0x91-0x92-0x93)
+  * [`i2c`](#i2b-i2c-i2s-0x91-0x92-0x93)
+  * [`i2s`](#i2b-i2c-i2s-0x91-0x92-0x93)
+- [比較と分岐](#比較と分岐)
+  * [`lcmp`](#lcmp-0x94)
+  * [`fcmpl`](#fcmpl-fcmpg-0x95-0x96)
+  * [`fcmpg`](#fcmpl-fcmpg-0x95-0x96)
+  * [`dcmpl`](#dcmpl-dcmpg-0x97-0x98)
+  * [`dcmpg`](#dcmpl-dcmpg-0x97-0x98)
+  * [`ifeq`](#ifeq-ifne-iflt-ifge-ifgt-ifle-label-0x99-0x9a-0x9b-0x9c-0x9d-0x9e)
+  * [`ifne`](#ifeq-ifne-iflt-ifge-ifgt-ifle-label-0x99-0x9a-0x9b-0x9c-0x9d-0x9e)
+  * [`iflt`](#ifeq-ifne-iflt-ifge-ifgt-ifle-label-0x99-0x9a-0x9b-0x9c-0x9d-0x9e)
+  * [`ifge`](#ifeq-ifne-iflt-ifge-ifgt-ifle-label-0x99-0x9a-0x9b-0x9c-0x9d-0x9e)
+  * [`ifgt`](#ifeq-ifne-iflt-ifge-ifgt-ifle-label-0x99-0x9a-0x9b-0x9c-0x9d-0x9e)
+  * [`ifle`](#ifeq-ifne-iflt-ifge-ifgt-ifle-label-0x99-0x9a-0x9b-0x9c-0x9d-0x9e)
+  * [`if_icmpeq`](#if_icmpeq-if_icmpne-if_icmplt-if_icmpge-if_icmpgt-if_icmple-label-0x9f-0xa0-0xa1-0xa2-0xa3-0xa4)
+  * [`if_icmpne`](#if_icmpeq-if_icmpne-if_icmplt-if_icmpge-if_icmpgt-if_icmple-label-0x9f-0xa0-0xa1-0xa2-0xa3-0xa4)
+  * [`if_icmplt`](#if_icmpeq-if_icmpne-if_icmplt-if_icmpge-if_icmpgt-if_icmple-label-0x9f-0xa0-0xa1-0xa2-0xa3-0xa4)
+  * [`if_icmpge`](#if_icmpeq-if_icmpne-if_icmplt-if_icmpge-if_icmpgt-if_icmple-label-0x9f-0xa0-0xa1-0xa2-0xa3-0xa4)
+  * [`if_icmpgt`](#if_icmpeq-if_icmpne-if_icmplt-if_icmpge-if_icmpgt-if_icmple-label-0x9f-0xa0-0xa1-0xa2-0xa3-0xa4)
+  * [`if_icmple`](#if_icmpeq-if_icmpne-if_icmplt-if_icmpge-if_icmpgt-if_icmple-label-0x9f-0xa0-0xa1-0xa2-0xa3-0xa4)
+  * [`if_acmpeq`](#if_acmpeq-if_acmpne-label-0xa5-0xa6)
+  * [`if_acmpne`](#if_acmpeq-if_acmpne-label-0xa5-0xa6)
+- [フロー制御](#フロー制御)
+  * [`goto`](#goto-label-0xa7)
+  * [`jsr`](#jsr-label-0xa8)
+  * [`ret`](#ret-local-0xa9)
+  * [`tableswitch`](#tableswitch--0xaa)
+  * [`lookupswitch`](#lookupswitch--0xab)
+  * [`ireturn`](#ireturn-0xac)
+  * [`lreturn`](#lreturn-0xad)
+  * [`freturn`](#freturn-0xae)
+  * [`dreturn`](#dreturn-0xaf)
+  * [`areturn`](#areturn-0xb0)
+  * [`return`](#return-0xb1)
+- [参照](#参照)
+  * [`getstatic`](#getstatic-fieldref-0xb2)
+  * [`putstatic`](#putstatic-fieldref-0xb3)
+  * [`getfield`](#getfield-fieldref-0xb4)
+  * [`putfield`](#putfield-fieldref-0xb5)
+  * [`invokevirtual`](#invokevirtual-methodref-0xb6)
+  * [`invokespecial`](#invokespecial-methodref-0xb7)
+  * [`invokespecial`](#invokespecial-methodref-0xb7)
+  * [`invokestatic`](#invokestatic-methodref-0xb8)
+  * [`invokeinterface`](#invokeinterface-methodref-0xb9)
+  * [`invokedynamic`](#invokedynamic-methodname-methoddescriptor-methodhandle-bootstraparg1-bootstraparg2--0xba)
+  * [`new`](#new-classref-0xbb)
+  * [`newarray`](#newarray-type-0xbc)
+  * [`anewarray`](#anewarray-classref-0xbd)
+  * [`arraylength`](#arraylength-0xbe)
+  * [`athrow`](#athrow-0xbf)
+  * [`checkcast`](#checkcast-classref-0xc0)
+  * [`instanceof`](#instanceof-classref-0xc1)
+  * [`monitorenter`](#monitorenter-0xc2)
+  * [`monitorexit`](#monitorexit-0xc3)
+- [拡張された命令](#拡張された命令)
+  * [`wide`](#wide-0xc4)
+  * [`multianewarray`](#multianewarray-classref-dimensions-0xc5)
+  * [`ifnull`](#ifnull-label-0xc6)
+  * [`ifnonnull`](#ifnonnull-label-0xc7)
+  * [`goto_w`](#goto_w-label-0xc8)
+  * [`jsr_w`](#jsr_w-label-0xc9)
 
 ### 定数プッシュ
 
@@ -147,7 +361,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 + `lconst_0` は `0L` をプッシュします。
 + `lconst_1` は `1L` をプッシュします。
 
-> [!WARN]
+> [!TIP]
 > Long と Double の定数は 64 ビットの値を表すため，スタックにプッシュするときは 2 つのスタックアイテムを使用します。
 > ローカル変数の場合も同様で，この場合１スロット目にはその値が，２スロット目には `TOP` が入ります。
 
@@ -176,7 +390,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 + `dconst_0` は `0.0D` をプッシュします。
 + `dconst_1` は `1.0D` をプッシュします。
 
-> [!WARN]
+> [!TIP]
 > Double と Long の定数は 64 ビットの値を表すため，スタックにプッシュするときは 2 つのスタックアイテムを使用します。
 > ローカル変数の場合も同様で，この場合１スロット目にはその値が，２スロット目には `TOP` が入ります。
 
@@ -190,7 +404,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., byte
 ```
 
-> [!WARN]
+> [!TIP]
 > ここでプッシュする値が `-1` から `5` の範囲に収まる場合は `iconst_{m1, 0, 1, 2, 3, 4, 5}` を使うことを推奨します。
 > これらの命令は，より短いバイトコードで表現でき，また JVM が解釈する際ももより高速で軽量です。
 
@@ -204,7 +418,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., short
 ```
 
-> [!WARN]
+> [!TIP]
 > ここでプッシュする値が 8 ビット整数（`byte`）の範囲に収まる場合は `bipush` を使うことを推奨します。
 > また，更に値が `-1` から `5` の範囲に収まる場合は `iconst_{m1, 0, 1, 2, 3, 4, 5}` を使うことを推奨します。
 > これらの命令は，より短いバイトコードで表現でき，また JVM が解釈する際ももより高速で軽量です。
@@ -220,7 +434,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., scalar
 ```
 
-> [!INFO]
+> [!IMPORTANT]
 > `ldc` は本来は定数プールから値を取得する命令ですが，JAL では定数プールを意図的に使用する必要はなく，
 > プッシュする値をオペランドに指定することでより簡潔に表現できます。
 
@@ -233,7 +447,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., scalar
 ```
 
-> [!INFO]
+> [!IMPORTANT]
 > この命令を直接使用することはほとんどありません。なぜならば， JAL は定数プールのインデックスを自動的に管理するので，
 > [`ldc`](#ldc-scalar-0x12) を使うだけで十分です。 [`ldc_w`](#ldc_w-scalar-0x13) や [`ldc2_w`](#ldc2_w-scalar-0x14) 
 > への変換は JAL コンパイラが自動的に行います。
@@ -247,8 +461,8 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., scalar
 ```
 
-> [!INFO]
-> この命令も直接使用することはほとんどありません。なぜならば， JAL は定数プールのインデックスを自動的に管理するので，
+> [!IMPORTANT]
+> この命令を直接使用することはほとんどありません。なぜならば， JAL は定数プールのインデックスを自動的に管理するので，
 > [`ldc`](#ldc-scalar-0x12) を使うだけで十分です。 [`ldc2_w`](#ldc2_w-scalar-0x14) への変換は自動で行われます。
 
 ### ローカル変数操作/ロード
@@ -262,11 +476,18 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., integer
 ```
 
-> [!INFO]
-> `local` はローカル変数テーブルのインデックスまたは名前を指定します。
+> [!NOTE]
+> `local` はローカル変数テーブルのインデックス**またはローカル変数の名前**を指定します。
 > インデックスは `0` から始まり，ローカル変数の順番に対応します。
 > ここで，メソッドに引数が有る場合は，それが順にローカル変数テーブルのインデックス `0`, `1`, ... に対応します。
 > ですから，例えば `iload 0` はメソッドの最初の引数をロードしてスタックにプッシュします。
+
+参考：ローカル変数への命名
+```
+istore_0 [->name0]
+```
+
+これはローカル変数テーブルのインデックス `0` に名前を付け，さらにスタック・トップにある整数値を保存します。
 
 #### `lload local` (`0x16`)
 
@@ -371,7 +592,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., integer
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > ロードする配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `laload` (`0x2F`)
@@ -384,7 +605,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., long
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > ロードする配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `faload` (`0x30`)
@@ -397,7 +618,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., float
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > ロードする配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `daload` (`0x31`)
@@ -410,7 +631,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., double
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > ロードする配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `aaload` (`0x32`)
@@ -423,7 +644,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., object_reference
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > ロードする配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `baload` (`0x33`)
@@ -436,7 +657,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., byte
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > ロードする配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `caload` (`0x34`)
@@ -449,7 +670,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., char
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > ロードする配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `saload` (`0x35`)
@@ -462,7 +683,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., short
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > ロードする配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 
@@ -475,7 +696,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!INFO]
+> [!NOTE]
 > `local` はローカル変数テーブルのインデックスまたは名前を指定します。
 > インデックスは `0` から始まり，ローカル変数の順番に対応します。
 > ここで，メソッドに引数が有る場合は，それが順にローカル変数テーブルのインデックス `0`, `1`, ... に対応します。
@@ -582,7 +803,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > 保存する配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `lastore` (`0x50`)
@@ -594,7 +815,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 >  保存する配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `fastore` (`0x51`)
@@ -606,7 +827,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > 保存する配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `dastore` (`0x52`)
@@ -618,7 +839,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > 保存する配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `aastore` (`0x53`)
@@ -630,7 +851,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > 保存する配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `bastore` (`0x54`)
@@ -642,7 +863,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > 保存する配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `castore` (`0x55`)
@@ -654,7 +875,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > 保存する配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 #### `sastore` (`0x56`)
@@ -666,7 +887,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ...
 ```
 
-> [!WARN]
+> [!IMPORTANT]
 > 保存する配列やそのインデックスは，オペランドではなくスタックから取得されます。
 
 ### スタック操作
@@ -1027,7 +1248,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., result
 ```
 
-> [!INFO]
+> [!NOTE]
 > この命令は，`long1` と `long2` の比較を行った後にジャンプをするためによく使います。
 > なぜならば， `long` 型は 64 ビットであり，通常の整数型としての比較+ジャンプ命令である `if_icmpeq` などが使用できないからです。
 > そのために, `lcmp` 命令を使用して比較結果をスタックにプッシュし，その後にジャンプ命令を使用することが一般的です。
@@ -1045,7 +1266,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 + `1` は最初の値が 2 番目の値より大きいことを示します。
 + `-1` は最初の値が 2 番目の値より小さいことを示します。
 
-> [!INFO]
+> [!NOTE]
 > `fcmpl` (`0x91`) は，値が NaN の場合に `-1` を返します。
 > `fcmpg` (`0x92`) は，値が NaN の場合に `1` を返します。
 
@@ -1067,7 +1288,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 + `1` は最初の値が 2 番目の値より大きいことを示します。
 + `-1` は最初の値が 2 番目の値より小さいことを示します。
 
-> [!INFO]
+> [!NOTE]
 > `dcmpl` (`0x93`) は，値が NaN の場合に `-1` を返します。
 > `dcmpg` (`0x94`) は，値が NaN の場合に `1` を返します。
 
@@ -1098,32 +1319,32 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 ```
 
 
-#### `{if_icmpeq, if_icmpne, if_icmplt, if_icmpge, if_icmpgt, if_icmple} label` (`0x95`, `0x96`, `0x97`, `0x98`, `0x99`, `0x9A`)
+#### `{if_icmpeq, if_icmpne, if_icmplt, if_icmpge, if_icmpgt, if_icmple} label` (`0x9F`, `0xA0`, `0xA1`, `0xA2`, `0xA3`, `0xA4`)
 
 スタックのトップの 2 つの整数値を比較し，条件に応じて指定されたラベルにジャンプします。
 
-+ `if_icmpeq` (`0x95`）は，2 つの値が等しい場合にジャンプします。
-+ `if_icmpne` (`0x96`）は，2 つの値が等しくない場合にジャンプします。
-+ `if_icmplt` (`0x97`）は，最初の値が 2 番目の値より小さい場合にジャンプします。
-+ `if_icmpge` (`0x98`）は，最初の値が 2 番目の値以上の場合にジャンプします。
-+ `if_icmpgt` (`0x99`）は，最初の値が 2 番目の値より大きい場合にジャンプします。
-+ `if_icmple` (`0x9A`）は，最初の値が 2 番目の値以下の場合にジャンプします。
++ `if_icmpeq` (`0x9F`）は，2 つの値が等しい場合にジャンプします。
++ `if_icmpne` (`0xA0`）は，2 つの値が等しくない場合にジャンプします。
++ `if_icmplt` (`0xA1`）は，最初の値が 2 番目の値より小さい場合にジャンプします。
++ `if_icmpge` (`0xA2`）は，最初の値が 2 番目の値以上の場合にジャンプします。
++ `if_icmpgt` (`0xA3`）は，最初の値が 2 番目の値より大きい場合にジャンプします。
++ `if_icmple` (`0xA4`）は，最初の値が 2 番目の値以下の場合にジャンプします。
 
 ```
 ..., integer1, integer2
 -> ... (jump)
 ```
 
-+ `if_icmpeq` (`0x95`): `integer1 == integer2`
-+ `if_icmpne` (`0x96`): `integer1 != integer2`
-+ `if_icmplt` (`0x97`): `integer1 < integer2`
-+ `if_icmpge` (`0x98`): `integer1 >= integer2`
-+ `if_icmpgt` (`0x99`): `integer1 > integer2`
-+ `if_icmple` (`0x9A`): `integer1 <= integer2
++ `if_icmpeq` (`0x9F`): `integer1 == integer2`
++ `if_icmpne` (`0xA0`): `integer1 != integer2`
++ `if_icmplt` (`0xA1`): `integer1 < integer2`
++ `if_icmpge` (`0xA2`): `integer1 >= integer2`
++ `if_icmpgt` (`0xA3`): `integer1 > integer2`
++ `if_icmple` (`0xA4`): `integer1 <= integer2`
 
 の場合にジャンプします。
 
-#### `{if_acmpeq, if_acmpne} label` (`0x9B`, `0x9C`)
+#### `{if_acmpeq, if_acmpne} label` (`0xA5`, `0xA6`)
 
 スタックのトップの 2 つのオブジェクト参照を比較し，条件に応じて指定されたラベルにジャンプします。
 
@@ -1146,7 +1367,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ... (jump)
 ```
 
-> [!WARN]
+> [!WARNING]
 > ジャンプ先のラベルは，同じメソッド内で定義されている必要があります。
 
 #### `jsr label` (`0xA8`)
@@ -1157,7 +1378,7 @@ istore 1   // スタックの値をローカル変数テーブルのインデッ
 -> ..., item (jump)
 ```
 
-> [!WARN]
+> [!WARNING]
 > ジャンプ先のラベルは，同じメソッド内で定義されている必要があります。
 
 #### `ret local` (`0xA9`)
@@ -1379,7 +1600,7 @@ mainMethodRef = "java/lang/System->main([Ljava/lang/String;)V"
 -> ..., returnValue
 ```
 
-> [!WARN]
+> [!WARNING]
 > この命令を使用しても，クラスの `<clinit>` （クラス初期化子）メソッドは呼び出されません。 
 > これはなぜなら， `<clinit>` メソッドはクラスが初期化されるときに JVM が自動的に呼び出すためです。
 
@@ -1454,7 +1675,7 @@ scalar = integer | long | float | double | object_reference
 -> ..., uninitialized_object_reference
 ```
 
-> [!WARN]
+> [!WARNING]
 > ここでプッシュされるものは，未初期化のオブジェクトの参照ですから，そのままでは使用できません。
 > オブジェクトを使用する前に，必ず初期化を行う必要があります。
 > 初期化には [invokespecial](#invokespecial-methodref-0xb7) 命令を使用して
@@ -1474,7 +1695,7 @@ scalar = integer | long | float | double | object_reference
 + `S` (`0x0A`) -> `short[]`
 + `Z` (`0x0B`) -> `boolean[]`
 
-> [!WARN]
+> [!WARNING]
 > この命令では，オブジェクト型（`L...;`）および Void 型（`V`）の配列は作成できません。
 > 特に，オブジェクト型の配列を作成する場合は，[`anewarray`](#anewarray-classref-0xbd) 命令を使用する必要があります。
 
@@ -1590,7 +1811,7 @@ wide iload 256
 > [!NOTE]
 > `wide` 命令は、Java 1.6 以降で導入された命令であり、古いバージョンの Java ではサポートされていません。
 
-> [!WARN]
+> [!WARNING]
 > JAL では， wide 命令を明示的に使用する必要はありません。
 > JAL コンパイラは，ローカル変数テーブルのインデックスを 16 ビットから 32 ビットに拡張するための `wide` 命令を自動的に挿入します。
 
@@ -1648,7 +1869,7 @@ wide iload 256
 > [!NOTE]
 > `goto_w` 命令は、Java 1.6 以降で導入された命令であり、古いバージョンの Java ではサポートされていません。
  
-> [!WARN]
+> [!WARNING]
 > JAL では， `goto_w` 命令を明示的に使用する必要はありません。
 > JAL コンパイラは，ラベルのオフセットが 16 ビットを超える場合に自動的に `goto_w` 命令を使用します。
 
@@ -1665,7 +1886,7 @@ wide iload 256
 > [!NOTE]
 > `jsr_w` 命令は、Java 1.6 以降で導入された命令であり、古いバージョンの Java ではサポートされていません。
 
-> [!WARN]
+> [!WARNING]
 > JAL では， `jsr_w` 命令を明示的に使用する必要はありません。
 > JAL コンパイラは，ラベルのオフセットが 16 ビットを超える場合に自動的に `jsr_w` 命令を使用します。
 
