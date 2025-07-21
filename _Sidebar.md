@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Migration from Jasmin](Migration-From-Jasmin)
 - [JAL Syntax Guide](JAL-Syntax-Guide)
+- [Mnemonics on Instructions](Mnemonics-on-Instructions)
 
 # 日本語のページ
 
