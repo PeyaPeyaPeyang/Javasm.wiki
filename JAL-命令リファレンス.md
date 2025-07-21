@@ -2,6 +2,8 @@
 
 このドキュメントは JAL (Java Assembler Language) の命令についてまとめたものです。
 
+[This page is also available in English.](JAL-Instructions-Reference)
+
 ---
 
 ## 命令の概念
