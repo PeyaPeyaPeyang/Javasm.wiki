@@ -2,6 +2,9 @@
 
 If you’re coming from Jasmin, this guide will help you understand the key differences and advantages of switching to **JAL (Java Assembly Language)** for JVM bytecode development.
 
+[このページは日本語でもご覧いただけます。](Jasmin-からの移行ガイド)
+
+
 ---
 
 ## 1. Syntax and Structure
