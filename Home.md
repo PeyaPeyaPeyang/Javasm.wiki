@@ -38,24 +38,23 @@ If you're using JAL, **Javasm is the toolchain frontend** you want.
 
 Why switch from Jasmin?
 
-| Feature | Jasmin | JAL + Javasm |
-|--------|--------|---------------|
-| Actively maintained | ❌ | ✅ |
-| IDE integration | ❌ | ✅ IntelliJ support |
-| Modern JVM support | ❌ | ✅ (supports new bytecodes) |
-| Debugging support | ❌ | ✅ Breakpoints, stepping, stack |
-| Clear syntax & docs | ⚠️ | ✅ |
-| Extensible | ❌ | ✅ (planned macro system) |
+| Feature             | Jasmin | JAL + Javasm                   |
+|---------------------|--------|--------------------------------|
+| Actively maintained | ❌      | ✅                              |
+| IDE integration     | ❌      | ✅ IntelliJ support             |
+| Modern JVM support  | ❌      | ✅ (supports new bytecodes)     |
+| Debugging support   | ❌      | ✅ Breakpoints, stepping, stack |
+| Clear syntax & docs | ⚠️     | ✅                              |
+| Extensible          | ❌      | ✅ (planned macro system)       |
 
 ---
 
 ## 📚 Documentation
 
-- [JAL Instructions Reference](JAL-Instructions-Reference)
-- [JAL Syntax Guide](Assembler-Format)
-- [Debugging with Javasm](Debugger-Integration)
-- [Migrating from Jasmin](Migration-from-Jasmin)
-- [Mnemonics on Instructions](Mnemonics-on-Instructions)
+- [JAL Instructions Reference](https://github.com/PeyaPeyaPeyang/LangJAL/wiki/JAL-Instructions-Reference)
+- [JAL Syntax Guide](https://github.com/PeyaPeyaPeyang/LangJAL/wiki/Assembler-Format)
+- [Migrating from Jasmin](https://github.com/PeyaPeyaPeyang/LangJAL/wiki/Migration-from-Jasmin)
+- [Mnemonics on Instructions](https://github.com/PeyaPeyaPeyang/LangJAL/wiki/Mnemonics-on-Instructions)
 
 ---
 
@@ -70,6 +69,15 @@ Why switch from Jasmin?
 ## 🤝 Contributing
 
 Contributions to both JAL and the Javasm plugin are welcome. Check out the [GitHub repo](../) for issue tracking, discussions, and PR guidelines.
+
+### ❤️ Sister Projects
+
+- [LangJAL](https://github.com/PeyaPeyaPeyang/LangJAL)  
+  The implementation of the JAL language and the development of the JAL CLI compiler.
+- [Javasm IntelliJ Plugin](https://github.com/PeyaPeyaPeyang/Javasm)
+  The plugin that integrates JAL with IntelliJ IDEA.
+- [jal-gradle-plugin](https://github.com/PeyaPeyaPeyang/jal-gradle-plugin)
+  A plugin for using JAL in Gradle projects.
 
 ---
 
